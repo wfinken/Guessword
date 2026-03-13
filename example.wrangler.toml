@@ -1,0 +1,9 @@
+name = "guessword"
+compatibility_date = "2024-03-14"
+
+[assets]
+directory = "./dist"
+
+[[routes]]
+pattern = "<your-custom-domain.com>"
+custom_domain = true
