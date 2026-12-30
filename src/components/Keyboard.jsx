@@ -1,14 +1,30 @@
-const KEYBOARD_ROWS = ['QWERTYUIOP', 'ASDFGHJKL'];
+import Icon from './Icon';
 
-function Keyboard({ keyStates, onLetter, onBackspace, onSubmit, disabled }) {
+const KEYBOARD_ROWS = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+const STATE_LABELS = {
+  correct: ', right spot',
+  present: ', wrong spot',
+  absent: ', not in the word',
+};
+
+function Keyboard({ keyStates, onLetter, onBackspace, onSubmit, ready }) {
   return (
-    <div className="keyboard" aria-label="On-screen keyboard">
+    <div className="keyboard" role="group" aria-label="On-screen keyboard">
       {KEYBOARD_ROWS.map((row, index) => (
-        <div className={`keyboard-row keyboard-row--letters keyboard-row--${index + 1}`} key={row}>
+        <div className="keyboard-row" key={row}>
+          {index === 2 ? (
+            <button
+              className={`key key--action key--enter${ready ? ' key--ready' : ''}`}
+              onClick={onSubmit}
+              type="button"
+            >
+              Enter
+            </button>
+          ) : null}
           {row.split('').map((letter) => (
             <button
+              aria-label={`${letter}${STATE_LABELS[keyStates[letter]] ?? ''}`}
               className={`key key--${keyStates[letter] ?? 'idle'}`}
-              disabled={disabled}
               key={letter}
               onClick={() => onLetter(letter)}
               type="button"
@@ -16,29 +32,18 @@ function Keyboard({ keyStates, onLetter, onBackspace, onSubmit, disabled }) {
               {letter}
             </button>
           ))}
-        </div>
-      ))}
-      <div className="keyboard-row keyboard-row--actions">
-        <button className="key key--action" disabled={disabled} onClick={onBackspace} type="button">
-          Delete
-        </button>
-        <div className="keyboard-row keyboard-row--bottom-letters">
-          {'ZXCVBNM'.split('').map((letter) => (
+          {index === 2 ? (
             <button
-              className={`key key--${keyStates[letter] ?? 'idle'}`}
-              disabled={disabled}
-              key={`${letter}-bottom`}
-              onClick={() => onLetter(letter)}
+              aria-label="Delete"
+              className="key key--action"
+              onClick={onBackspace}
               type="button"
             >
-              {letter}
+              <Icon name="erase" />
             </button>
-          ))}
+          ) : null}
         </div>
-        <button className="key key--action" disabled={disabled} onClick={onSubmit} type="button">
-          Enter
-        </button>
-      </div>
+      ))}
     </div>
   );
 }
