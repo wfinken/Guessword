@@ -56,7 +56,7 @@ npm run preview
 
 ## Deployment
 
-The repository is configured for deployment as a Cloudflare Workers static asset project using `wrangler.toml`. Copy `example.wrangler.toml` to `wrangler.toml` and set your own domain. If you host it elsewhere, also update the `guessword.williamfinken.com` addresses in `index.html`.
+The repository is configured for deployment as a Cloudflare Workers static asset project using `wrangler.jsonc`. To deploy your own copy to a custom domain, add a `routes` entry like the one in `example.wrangler.toml`. If you host it elsewhere, also update the `guessword.williamfinken.com` addresses in `index.html`.
 
 To deploy:
 ```bash
