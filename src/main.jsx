@@ -1,5 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import '@fontsource/shrikhand/latin-400.css';
+import '@fontsource-variable/rubik/wght.css';
 import App from './App';
 import './styles.css';
 

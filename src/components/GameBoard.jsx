@@ -1,26 +1,48 @@
-function GameBoard({ rows, currentGuess, guesses, maxGuesses }) {
+const STATE_LABELS = {
+  correct: 'right spot',
+  present: 'wrong spot',
+  absent: 'not in the word',
+};
+
+function GameBoard({ currentGuess, entries, errorCount, hint, maxGuesses, party, revealing }) {
+  const activeRow = entries.length;
+
   return (
-    <div className="board" role="grid" aria-label="Guess grid">
-      {rows.map((_, rowIndex) => {
-        const guessEntry = guesses[rowIndex];
-        const activeLetters =
-          !guessEntry && rowIndex === guesses.length ? currentGuess.split('') : [];
+    <div className="board" role="table" aria-label="Guess grid" style={{ '--rows': maxGuesses }}>
+      {Array.from({ length: maxGuesses }, (_, rowIndex) => {
+        const entry = entries[rowIndex];
+        const isActive = rowIndex === activeRow;
+        const isLast = rowIndex === entries.length - 1;
+        const rowClass = [
+          'board-row',
+          isActive && errorCount > 0 && 'board-row--shake',
+          isLast && revealing && 'board-row--reveal',
+          isLast && party && 'board-row--party',
+        ]
+          .filter(Boolean)
+          .join(' ');
 
         return (
-          <div className="board-row" role="row" key={`row-${rowIndex}`}>
+          // A new key restarts the shake each time a guess is refused.
+          <div className={rowClass} key={isActive ? `active-${errorCount}` : rowIndex} role="row">
             {Array.from({ length: 5 }, (_, tileIndex) => {
-              const letter =
-                guessEntry?.word[tileIndex] ?? activeLetters[tileIndex] ?? '';
-              const evaluation = guessEntry?.evaluation[tileIndex] ?? 'empty';
+              const typed = isActive ? currentGuess[tileIndex] : undefined;
+              const letter = entry?.word[tileIndex] ?? typed ?? '';
+              const ghost = isActive && !letter && hint?.index === tileIndex ? hint.letter : '';
+              const state = entry?.evaluation[tileIndex];
+              const label = state
+                ? `${letter}, ${STATE_LABELS[state]}`
+                : letter || (ghost ? `Lifeline: ${ghost}` : 'Empty');
 
               return (
                 <div
-                  aria-label={`Row ${rowIndex + 1} column ${tileIndex + 1}`}
-                  className={`tile tile--${evaluation}`}
-                  key={`${rowIndex}-${tileIndex}`}
-                  role="gridcell"
+                  aria-label={label}
+                  className={`tile tile--${state ?? 'empty'}${typed ? ' tile--typed' : ''}${ghost ? ' tile--ghost' : ''}`}
+                  key={tileIndex}
+                  role="cell"
+                  style={{ '--i': tileIndex }}
                 >
-                  {letter}
+                  {letter || ghost}
                 </div>
               );
             })}

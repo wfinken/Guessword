@@ -1,0 +1,12 @@
+{
+  "name": "GuessWord",
+  "short_name": "GuessWord",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0492e",
+  "theme_color": "#f0492e",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
